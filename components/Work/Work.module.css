@@ -1,0 +1,94 @@
+.page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.index {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.intro {
+  margin-top: 12rem;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.intro h1 {
+  margin: 1rem 0 0;
+
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.projects {
+  margin-top: 16rem;
+}
+
+.project {
+  border-top: 1px solid color-mix(
+    in srgb,
+    var(--foreground) 20%,
+    transparent
+  );
+}
+
+.projectInfo {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 2rem;
+
+  padding: 1.25rem 0;
+}
+
+.number,
+.stack {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.projectInfo h2 {
+  margin: 0;
+
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.projectInfo p {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.projectImage {
+  overflow: auto;
+  margin-top: 2rem;
+}
+
+.projectImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .projectImage {
+    margin-right: -1.5rem;
+    margin-left: -1.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .projectImage img {
+    width: 900px;
+    max-width: none;
+  }
+}

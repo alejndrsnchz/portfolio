@@ -1,0 +1,54 @@
+.header {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 0.2rem 0.4rem;
+}
+
+.logo {
+  color: var(--foreground);
+  font-family: var(--font-iosv);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.dash {
+    padding: 0 0rem;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav a {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--foreground);
+}
+.label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.title {
+  max-width: 58rem;
+  margin: 1rem 0 0;
+
+  font-family: var(--font-iosv);
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
