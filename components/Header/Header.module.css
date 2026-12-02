@@ -1,54 +1,107 @@
-.header {
-  position: relative;
-  z-index: 10;
-
+.sidebar {
+  position: sticky;
+  top: 0;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-
-  padding: 0.2rem 0.4rem;
-}
-
-.logo {
-  color: var(--foreground);
-  font-family: var(--font-iosv);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  letter-spacing: -0.02em;
-}
-
-.dash {
-    padding: 0 0rem;
+  width: 15rem;
+  height: 100vh;
+  flex: 0 0 15rem;
+  flex-direction: column;
+  padding: 4rem 1rem 1rem;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  align-self: flex-start;
+  transition:
+    width 220ms ease,
+    flex-basis 220ms ease;
 }
 
 .nav {
   display: flex;
+  flex-direction: column;
   gap: 0.5rem;
 }
 
-.nav a {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.link {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.4rem;
+  color: var(--color-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9rem;
   text-decoration: none;
 }
 
-.nav a:hover {
-  color: var(--foreground);
-}
-.label {
-  color: var(--muted);
-  font-size: 0.9rem;
+.link:hover,
+.link:focus-visible {
+  background: var(--color-background);
+  color: var(--color-accent);
 }
 
-.title {
-  max-width: 58rem;
-  margin: 1rem 0 0;
+.theme {
+  margin-top: auto;
+  padding: 0.75rem;
+}
 
-  font-family: var(--font-iosv);
-  font-size: clamp(2.75rem, 6vw, 6rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 0;
+    min-width: 0;
+    flex-basis: 0;
+    overflow: hidden;
+    padding-right: 0;
+    padding-left: 0;
+    border-right: 0;
+  }
+
+  .sidebar.open {
+    width: 15rem;
+    min-width: 15rem;
+    flex-basis: 15rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .nav,
+  .theme {
+    visibility: hidden;
+  }
+
+  .open .nav,
+  .open .theme {
+    visibility: visible;
+  }
+
+  .menuButton {
+    position: fixed;
+    z-index: 2;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.4rem;
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .menuButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
 }

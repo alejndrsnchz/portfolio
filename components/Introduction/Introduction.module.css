@@ -1,0 +1,13 @@
+.section {
+  margin: 0 1rem 3rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.section p {
+  max-width: 70ch;
+  line-height: 1.6;
+}
